@@ -1,16 +1,63 @@
-# fbreader for ELKS
+> ⚠️ I’m developing this project with AI assistance out of personal interest. It may not fully align with the ELKS maintainer team’s architectural or development guidelines. Please use it at your own discretion. ⚠️
+
+# ELKS fbreader
+
+**Development preview.**
 
 The native front end opens local FictionBook files offline using the existing
-ELKSWeb or WebNX viewer. A Python converter is also available for preparing
+[ELKSWeb or WebNX](https://github.com/l00nix/ELKSWeb) viewer. A Python converter is also available for preparing
 books on a modern machine.
 
-## Native reader
+## Install with EPT
 
-Build with the ELKS IA-16 cross compiler on PATH.
+With networking running and `REPO=http://ept.8088retro.com` in
+`/etc/ept.cfg`, install the browser from general and the reader from nightly.
 
 ```sh
-make -C native
+ept update
+ept install elksweb
+ept install -n fbreader
 ```
+
+The reader package installs `/bin/fbreader` and
+`/lib/fbreader/alice.fb2`. If ELKSWeb and WebNX are already installed, skip
+the browser installation. Use the direct renderer or start the reader from an
+existing Nano-X session.
+
+```sh
+fbreader --direct /lib/fbreader/alice.fb2
+fbreader /lib/fbreader/alice.fb2
+```
+
+Reading local books works offline after installation. The original EPT
+catalogue uses `REPO=http://ept-repo.com`. Availability there depends on
+acceptance of the upstream recipe and its next nightly build.
+
+## Screenshots
+
+These captures show the native reader opening the bundled raw FB2 in WebNX
+under ELKS/QEMU. **Next** on page 1 opens the second page.
+
+![Page 1 in WebNX](docs/screenshots/alice-page-1.png)
+
+![Page 2 in WebNX](docs/screenshots/alice-page-2.png)
+
+## Build from source locally or on a build server
+
+Use a prepared [ELKS](https://github.com/ghaerr/elks) tree with its IA-16
+compiler and ELKS libc built. On a Linux build host or via SSH, clone this
+repository and point the same build command used by the
+[EPT](https://github.com/sammothxc/ept) recipe at that tree.
+
+```sh
+git clone https://github.com/l00nix/fbreader.git
+cd fbreader
+ELKS=/path/to/prepared/elks sh toolchain/build-external.sh
+```
+
+The output is `native/fbreader`, an 8086 ELKS executable. If the toolchain
+is already on PATH, `make -C native` works as well. The build also works
+from a source archive without Git metadata.
 
 Copy `native/fbreader` to ELKS and make it executable. Start a Nano-X server
 before opening a book in WebNX.
