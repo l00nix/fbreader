@@ -104,6 +104,32 @@ This prototype handles uncompressed text-first FB2. It flattens inline styles, l
 
 The sample FB2 fixture in `examples/alice-ch1.fb2` wraps Chapter I of Lewis Carroll's *Alice's Adventures in Wonderland* in FictionBook markup. The text comes from [Project Gutenberg ebook #11, mirrored by GITenberg](https://github.com/GITenberg/Alice-s-Adventures-in-Wonderland_11/blob/master/11-0.txt). For a quick check, run `python3 fb2tohtml.py examples/alice-ch1.fb2 book-html`. Only the generated HTML travels to the ELKS machine.
 
+### Convert on ELKS and keep the pages under `/lib`
+
+You can also copy the raw `.fb2` to ELKS and convert it there with the native
+`fbreader`. With the EPT package installed, try the bundled book:
+
+```sh
+fbreader --convert-only /lib/fbreader/alice.fb2
+```
+
+The command prints the first page path, for example
+`/tmp/fbr144.0/p0001.htm`. As root, copy **all** the pages to a new directory
+under `/lib/fbreader`, replacing `/tmp/fbr144.0` with the directory printed
+by your run. Keeping the files together preserves their relative links.
+
+```sh
+mkdir /lib/fbreader/alice
+cp /tmp/fbr144.0/*.htm /lib/fbreader/alice/
+```
+
+To read the saved copy later, open `/lib/fbreader/alice/p0001.htm` in ELKSWeb
+or WebNX. With Nano-X running:
+
+```sh
+webnx /lib/fbreader/alice/p0001.htm
+```
+
 ## Development
 
 Run `python3 -m unittest discover -s tests` from the repository root.
