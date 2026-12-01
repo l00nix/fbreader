@@ -28,3 +28,17 @@ A separate ELKS executable that opens a local FB2 directly is a later experiment
 Start with a streaming XML reader and a byte limit per generated HTML page.
 Measure executable size and peak conventional memory on the PPC before deciding
 whether it should launch WebNX or reuse the renderer in its own executable.
+
+## First PPC check
+
+The four generated chapter pages total 13,554 bytes. The largest is 3,963 bytes.
+On the Amstrad PPC 512 with ATI EGA, the allocator fix and 64 KiB of UMB, a
+WebNX benchmark build loaded and drew the first page from disk in about 24
+seconds, with 144 KiB of ELKS main memory free. FTP and Telnet were paused
+while the page was open. The benchmark exited cleanly and returned to its
+starting free memory.
+
+The EGA capture had vertical striping. A read-only check confirmed that
+PicoMEM was still mapping SRAM over the graphics aperture, so this run
+measures loading and memory headroom. Next/Previous navigation was verified
+with the earlier prototype in QEMU.
