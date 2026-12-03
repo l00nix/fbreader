@@ -67,6 +67,23 @@ class NativeReaderTest(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(result.stdout, '')
 
+    def test_missing_viewer_reports_install_command_and_keeps_pages(self):
+        for options, viewer in (([], '/bin/webnx'), (['--direct'], '/bin/elksweb')):
+            with self.subTest(viewer=viewer):
+                if Path(viewer).exists():
+                    self.skipTest(f'{viewer} is installed on the test host')
+                result = subprocess.run(
+                    [self.binary, *options, ROOT / 'examples/alice-ch1.fb2'],
+                    capture_output=True, text=True)
+                saved = next(line for line in result.stderr.splitlines()
+                             if line.startswith('Book saved in '))
+                pages = Path(saved.removeprefix('Book saved in '))
+                self.addCleanup(shutil.rmtree, pages)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn(f'{viewer} is missing. Run: ept install elksweb',
+                              result.stderr)
+                self.assertTrue((pages / 'p0001.htm').is_file())
+
 
 if __name__ == '__main__':
     unittest.main()

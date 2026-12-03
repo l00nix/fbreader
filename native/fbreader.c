@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
 /* Small offline FB2 reader front end. HTML is rendered by the existing browser. */
 #include <ctype.h>
 #include <errno.h>
@@ -445,6 +446,9 @@ int main(int argc, char **argv)
     }
     fprintf(stderr, "Book saved in %s\n", directory);
     execl(viewer, viewer, path, (char *)0);
-    perror(viewer);
+    if (errno == ENOENT)
+        fprintf(stderr, "%s is missing. Run: ept install elksweb\n", viewer);
+    else
+        perror(viewer);
     return 1;
 }

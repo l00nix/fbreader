@@ -22,7 +22,8 @@ ept install -n fbreader
 The reader package installs `/bin/fbreader` and
 `/lib/fbreader/alice.fb2`. If ELKSWeb and WebNX are already installed, skip
 the browser installation. Use the direct renderer or start the reader from an
-existing Nano-X session.
+existing Nano-X session. If the selected browser is missing, fbreader prints
+the installation command after saving the converted pages.
 
 ```sh
 fbreader --direct /lib/fbreader/alice.fb2
@@ -138,6 +139,11 @@ The native build has a separate executable and adds no bytes to either browser.
 The host and native converters share a sample book and target the same basic
 HTML features.
 
+## License
+
+The original fbreader code is licensed under GPL-2.0-or-later. See [LICENSE](LICENSE).
+The sample chapter retains its Project Gutenberg attribution above.
+
 ## First PPC check
 
 The four generated chapter pages total 13,554 bytes. The largest is 3,963 bytes.
@@ -154,7 +160,7 @@ with the earlier prototype in QEMU.
 
 ## Native PPC check
 
-The 8086 executable is 9,472 bytes. During conversion of the bundled
+The PPC-tested 8086 executable was 9,472 bytes. During conversion of the bundled
 chapter on the PPC, ELKS reported 8,608 bytes of code and 8,016 bytes of data
 for fbreader (16,624 bytes in total), sampled with both files open.
 The four generated pages occupied 12,475 bytes, with a largest page of
