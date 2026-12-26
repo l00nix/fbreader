@@ -68,9 +68,9 @@ class NativeReaderTest(unittest.TestCase):
             self.assertEqual(result.stdout, '')
 
     def test_missing_viewer_reports_install_command_and_keeps_pages(self):
-        for options, viewer in (([], '/bin/webnx'), (['--direct'], '/bin/elksweb')):
+        for options, viewer in (([], '/bin/webnx'), (['--direct'], '/bin/web')):
             with self.subTest(viewer=viewer):
-                if Path(viewer).exists():
+                if Path(viewer).exists() or (options and Path("/bin/elksweb").exists()):
                     self.skipTest(f'{viewer} is installed on the test host')
                 result = subprocess.run(
                     [self.binary, *options, ROOT / 'examples/alice-ch1.fb2'],

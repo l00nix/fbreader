@@ -401,7 +401,7 @@ int main(int argc, char **argv)
 
     while (at < argc && argv[at][0] == '-') {
         if (!strcmp(argv[at], "--direct"))
-            viewer = "/bin/elksweb";
+            viewer = "/bin/web";
         else if (!strcmp(argv[at], "--measure"))
             measurement = 1;
         else if (!strcmp(argv[at], "--convert-only"))
@@ -445,6 +445,10 @@ int main(int argc, char **argv)
         return 0;
     }
     fprintf(stderr, "Book saved in %s\n", directory);
+    /* ELKSWeb 0.7 stable still installs the original direct executable. */
+    if (!strcmp(viewer, "/bin/web") && access(viewer, F_OK) < 0 &&
+        errno == ENOENT && access("/bin/elksweb", X_OK) == 0)
+        viewer = "/bin/elksweb";
     execl(viewer, viewer, path, (char *)0);
     if (errno == ENOENT)
         fprintf(stderr, "%s is missing. Run: ept install elksweb\n", viewer);

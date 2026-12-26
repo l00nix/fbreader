@@ -68,7 +68,7 @@ fbreader /book/alice.fb2
 fbreader --direct /book/alice.fb2
 ```
 
-The default opens WebNX. `--direct` opens direct-console ELKSWeb instead.
+The default opens WebNX (`webnx`). `--direct` opens the direct-console browser (`web` with ELKSWeb 0.7.5dev7 or later, or `elksweb` with the current 0.7 stable release).
 The reader accepts an uncompressed UTF-8 FB2 file. It streams the first
 body into bounded HTML files under a new `/tmp/fbr*` directory, then
 replaces its own process with the existing browser. No separate conversion
